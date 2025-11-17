@@ -1,9 +1,9 @@
 
 // video.controller.js
-import {video} from "../services/video.service";
+import {videoService } from "../services/video.service";
 
-const videoController = async () => {
-    const result = await video();
+const videoController = async (req,res) => {
+    const result = await videoService (req);
     return result;
 };
 

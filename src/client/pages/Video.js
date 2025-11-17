@@ -2,13 +2,14 @@
 import React, { useState } from "react"
 
 
+
 export default function UploadPage() {
   const [video, setVideo] = useState(null)
   const [previewUrl, setPreviewUrl] = useState(null)
   const [progress, setProgress] = useState(0)
   const [isUploading, setIsUploading] = useState(false)
 
-  const handleFileChange = () => {
+  const handleFileChange = (e) => {
     const file = e.target.files?.[0]
     if (file) {
       setVideo(file)
@@ -22,6 +23,14 @@ export default function UploadPage() {
 
     const formData = new FormData()
     formData.append("video", video)
+
+    const postVideo = await fetch('/api/video',{
+      method:"POST",
+      body:formData
+    })
+
+    const data = await postVideo.json()
+    console.log(data)
 
   }
 
